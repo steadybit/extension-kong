@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.0.45
+
+- build(deps): bump github.com/KimMachineGun/automemlimit
+- build(deps): bump github.com/kong/go-kong from 0.80.0 to 0.80.1
+- build(deps): bump the steadybit group across 1 directory with 3 updates
+- chore: remove invalid artifacthub.io/images annotation
+- ci: CLA check with a GitHub App token (#287)
+- ci: restart test environments without the deployer token (#292)
+- ci: stop passing unused secrets to the shared workflow (#290)
+
 ## v2.0.44
 
 - build(deps): bump github.com/testcontainers/testcontainers-go
