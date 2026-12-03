@@ -38,6 +38,15 @@ func (w errorLogWriter) Write(p []byte) (int, error) {
 
 // createMockKongServerWithTLS serves HTTPS with the given certificate.
 func createMockKongServerWithTLS(cert tls.Certificate) *mockKongServer {
+	return createMockKong(&cert)
+}
+
+// createMockKongServer serves plain HTTP, so discovery has a reachable Kong instance.
+func createMockKongServer() *mockKongServer {
+	return createMockKong(nil)
+}
+
+func createMockKong(cert *tls.Certificate) *mockKongServer {
 	listener, err := net.Listen("tcp", "0.0.0.0:0")
 	if err != nil {
 		panic(fmt.Sprintf("httptest: failed to listen: %v", err))
@@ -46,8 +55,12 @@ func createMockKongServerWithTLS(cert tls.Certificate) *mockKongServer {
 	mock := &mockKongServer{}
 
 	server := httptest.Server{Listener: listener, Config: &http.Server{Handler: mux, ErrorLog: stdlog.New(errorLogWriter{mock}, "", stdlog.LstdFlags)}}
-	server.TLS = &tls.Config{Certificates: []tls.Certificate{cert}}
-	server.StartTLS()
+	if cert != nil {
+		server.TLS = &tls.Config{Certificates: []tls.Certificate{*cert}}
+		server.StartTLS()
+	} else {
+		server.Start()
+	}
 	log.Info().Str("url", server.URL).Msg("Started Mock-Server")
 	mock.http = &server
 
