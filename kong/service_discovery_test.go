@@ -14,7 +14,8 @@ func testDiscoverServices(t *testing.T, instance *config.Instance) {
 	configureService(t, instance, getTestService())
 	config.Config.DiscoveryAttributesExcludesService = []string{"kong.service.id"}
 	// When
-	targets := getServiceTargets(instance)
+	targets, err := getServiceTargets(instance)
+	assert.NoError(t, err)
 
 	// Then
 	assert.NotEmpty(t, targets)
@@ -26,6 +27,7 @@ func testDiscoverServices(t *testing.T, instance *config.Instance) {
 }
 
 func testDiscoverNoServicesWhenNoneAreConfigured(t *testing.T, instance *config.Instance) {
-	targets := getServiceTargets(instance)
+	targets, err := getServiceTargets(instance)
+	assert.NoError(t, err)
 	assert.Empty(t, targets)
 }

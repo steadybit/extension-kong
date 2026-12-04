@@ -5,6 +5,7 @@ package kong
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"github.com/rs/zerolog/log"
 	"github.com/steadybit/discovery-kit/go/discovery_kit_api"
@@ -68,17 +69,27 @@ func (*serviceDiscovery) DescribeTarget() discovery_kit_api.TargetDescription {
 
 func (*serviceDiscovery) DiscoverTargets(_ context.Context) ([]discovery_kit_api.Target, error) {
 	var targets = make([]discovery_kit_api.Target, 0, 100)
+	var errs []error
 	for _, instance := range config.Instances {
-		targets = append(targets, getServiceTargets(&instance)...)
+		instanceTargets, err := getServiceTargets(&instance)
+		if err != nil {
+			errs = append(errs, err)
+			continue
+		}
+		targets = append(targets, instanceTargets...)
+	}
+	// Only fail when no instance could be discovered: a partial failure keeps the targets of the healthy instances.
+	if len(errs) > 0 && len(errs) == len(config.Instances) {
+		return nil, errors.Join(errs...)
 	}
 	return targets, nil
 }
 
-func getServiceTargets(instance *config.Instance) []discovery_kit_api.Target {
+func getServiceTargets(instance *config.Instance) ([]discovery_kit_api.Target, error) {
 	services, err := instance.GetServices()
 	if err != nil {
 		log.Err(err).Msgf("Failed to get services from Kong instance %s (%s)", instance.Name, instance.BaseUrl)
-		return []discovery_kit_api.Target{}
+		return nil, fmt.Errorf("failed to get services from Kong instance %s (%s): %w", instance.Name, instance.BaseUrl, err)
 	}
 
 	targets := make([]discovery_kit_api.Target, len(services))
@@ -129,5 +140,5 @@ func getServiceTargets(instance *config.Instance) []discovery_kit_api.Target {
 			Attributes: attributes,
 		}
 	}
-	return discovery_kit_commons.ApplyAttributeExcludes(targets, config.Config.DiscoveryAttributesExcludesService)
+	return discovery_kit_commons.ApplyAttributeExcludes(targets, config.Config.DiscoveryAttributesExcludesService), nil
 }

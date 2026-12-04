@@ -114,15 +114,18 @@ func testServiceDiscovered(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 }
 
 // testNoServicesDiscovered asserts the extension reached the mock but aborted the TLS handshake, and so
-// discovered nothing. Discovery reports an empty list on any request failure, so the handshake errors are
-// what proves the certificate was rejected. Targets are refreshed on startup, so the window covers the
-// first refresh.
+// discovered nothing. With its only Kong instance failing, discovery answers with an error naming the
+// instance; the handshake errors on the mock prove the certificate was rejected. Targets are refreshed on
+// startup, so the window covers the first refresh.
 func testNoServicesDiscovered(server *mockKongServer) func(t *testing.T, m *e2e.Minikube, e *e2e.Extension) {
 	return func(t *testing.T, _ *e2e.Minikube, e *e2e.Extension) {
 		responded := false
 		for deadline := time.Now().Add(20 * time.Second); time.Now().Before(deadline); time.Sleep(2 * time.Second) {
 			targets, err := e.DiscoverTargets(serviceTargetType)
 			if err != nil {
+				if strings.Contains(err.Error(), "Kong instance Test_Kong") {
+					responded = true
+				}
 				continue
 			}
 			responded = true
