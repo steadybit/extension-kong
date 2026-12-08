@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- fix: discovery reports an error when no Kong instance can be reached
+
 ## v2.0.45
 
 - build(deps): bump github.com/KimMachineGun/automemlimit
