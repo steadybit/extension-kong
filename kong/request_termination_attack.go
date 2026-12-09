@@ -49,7 +49,7 @@ func (f RequestTerminationAction) NewEmptyState() RequestTerminationState {
 func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_kong.routes.request_termination",
-		Label:       "Terminate Requests",
+		Label:       "Terminate requests",
 		Description: "Leverage the Kong request-termination plugin to inject HTTP failures for specific Kong routes.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(RouteIcon),
@@ -57,12 +57,12 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 			TargetType: RouteTargetID,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "route-id",
-					Description: new("Find route by id"),
+					Label:       "By route ID",
+					Description: new("Find route by ID"),
 					Query:       "kong.route.id=\"\"",
 				},
 				{
-					Label:       "route-name",
+					Label:       "By route name",
 					Description: new("Find route by name"),
 					Query:       "kong.route.name=\"\"",
 				},
@@ -114,7 +114,7 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 				Group:       new(groupResponseDetails),
 			},
 			{
-				Label:       "Consumer Username or ID",
+				Label:       "Consumer username or ID",
 				Name:        "consumer",
 				Description: new("You may optionally define for which Kong consumer the traffic should be impacted."),
 				Type:        action_kit_api.ActionParameterTypeString,

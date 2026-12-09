@@ -6,8 +6,8 @@ package kong
 import "github.com/steadybit/action-kit/go/action_kit_api/v2"
 
 const (
-	groupResponseDetails = "Response Details"
-	groupTrafficFilter   = "Traffic Filter"
+	groupResponseDetails = "Response details"
+	groupTrafficFilter   = "Traffic filter"
 )
 
 var (
