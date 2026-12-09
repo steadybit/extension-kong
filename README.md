@@ -114,7 +114,7 @@ helm upgrade steadybit-extension-kong \
   steadybit-extension-kong/steadybit-extension-kong
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -129,7 +129,7 @@ Make sure that the extension is registered with the agent. In most cases this is
 the [documentation](https://docs.steadybit.com/install-and-configure/install-agent/extension-registration) for more
 information about extension registration and how to verify.
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension

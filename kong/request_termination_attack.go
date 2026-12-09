@@ -49,7 +49,7 @@ func (f RequestTerminationAction) NewEmptyState() RequestTerminationState {
 func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_kong.routes.request_termination",
-		Label:       "Terminate Requests",
+		Label:       "Terminate requests",
 		Description: "Leverage the Kong request-termination plugin to inject HTTP failures for specific Kong routes.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(RouteIcon),
@@ -57,12 +57,12 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 			TargetType: RouteTargetID,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "route-id",
-					Description: new("Find route by id"),
+					Label:       "By route ID",
+					Description: new("Find route by ID"),
 					Query:       "kong.route.id=\"\"",
 				},
 				{
-					Label:       "route-name",
+					Label:       "By route name",
 					Description: new("Find route by name"),
 					Query:       "kong.route.name=\"\"",
 				},
@@ -114,7 +114,7 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 				Group:       new(groupResponseDetails),
 			},
 			{
-				Label:       "Consumer Username or ID",
+				Label:       "Consumer username or ID",
 				Name:        "consumer",
 				Description: new("You may optionally define for which Kong consumer the traffic should be impacted."),
 				Type:        action_kit_api.ActionParameterTypeString,
@@ -150,7 +150,7 @@ func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTermi
 	requestedServiceId := findFirstValue(request.Target.Attributes, "kong.service.id")
 	requestedRouteId := findFirstValue(request.Target.Attributes, "kong.route.id")
 	if requestedServiceId == nil {
-		return nil, extension_kit.ToError("Missing target attribute 'kong.service.id' required.", nil)
+		return nil, extension_kit.ToError("Missing target attribute 'kong.service.id'", nil)
 	}
 
 	service, err := instance.FindService(requestedServiceId)
@@ -168,7 +168,7 @@ func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTermi
 
 	var config RequestTerminationConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	var consumer *kong.Consumer = nil
