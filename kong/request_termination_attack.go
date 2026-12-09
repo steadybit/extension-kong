@@ -150,7 +150,7 @@ func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTermi
 	requestedServiceId := findFirstValue(request.Target.Attributes, "kong.service.id")
 	requestedRouteId := findFirstValue(request.Target.Attributes, "kong.route.id")
 	if requestedServiceId == nil {
-		return nil, extension_kit.ToError("Missing target attribute 'kong.service.id' required.", nil)
+		return nil, extension_kit.ToError("Missing target attribute 'kong.service.id'", nil)
 	}
 
 	service, err := instance.FindService(requestedServiceId)
@@ -168,7 +168,7 @@ func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTermi
 
 	var config RequestTerminationConfig
 	if err := extconversion.Convert(request.Config, &config); err != nil {
-		return nil, extension_kit.ToError("Failed to unmarshal the config.", err)
+		return nil, extension_kit.ToError("Failed to unmarshal the config", err)
 	}
 
 	var consumer *kong.Consumer = nil
