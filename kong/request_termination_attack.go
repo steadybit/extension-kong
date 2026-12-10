@@ -57,12 +57,12 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 			TargetType: RouteTargetID,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By route ID",
+					Label:       "Route ID",
 					Description: new("Find route by ID"),
 					Query:       "kong.route.id=\"\"",
 				},
 				{
-					Label:       "By route name",
+					Label:       "Route name",
 					Description: new("Find route by name"),
 					Query:       "kong.route.name=\"\"",
 				},
