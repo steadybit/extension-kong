@@ -35,12 +35,12 @@ func (f ServiceTerminationAction) Describe() action_kit_api.ActionDescription {
 			TargetType: ServiceTargetId,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By service ID",
+					Label:       "Service ID",
 					Description: new("Find service by ID"),
 					Query:       "kong.service.id=\"\"",
 				},
 				{
-					Label:       "By service name",
+					Label:       "Service name",
 					Description: new("Find service by name"),
 					Query:       "kong.service.name=\"\"",
 				},

@@ -57,12 +57,12 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 			TargetType: RouteTargetID,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By route ID",
+					Label:       "Route ID",
 					Description: new("Find route by ID"),
 					Query:       "kong.route.id=\"\"",
 				},
 				{
-					Label:       "By route name",
+					Label:       "Route name",
 					Description: new("Find route by name"),
 					Query:       "kong.route.name=\"\"",
 				},
@@ -139,30 +139,30 @@ func (f RequestTerminationAction) Describe() action_kit_api.ActionDescription {
 func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTerminationState, request action_kit_api.PrepareActionRequestBody) (*action_kit_api.PrepareResult, error) {
 	instanceName := findFirstValue(request.Target.Attributes, "kong.instance.name")
 	if instanceName == nil {
-		return nil, extension_kit.ToError("Missing target attribute 'kong.instance.name'", nil)
+		return nil, extension_kit.ToError("Missing target attribute \"kong.instance.name\"", nil)
 	}
 
 	instance, err := config.FindInstanceByName(*instanceName)
 	if err != nil {
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find a configured instance named '%s'", *instanceName), err)
+		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find a configured instance named \"%s\"", *instanceName), err)
 	}
 
 	requestedServiceId := findFirstValue(request.Target.Attributes, "kong.service.id")
 	requestedRouteId := findFirstValue(request.Target.Attributes, "kong.route.id")
 	if requestedServiceId == nil {
-		return nil, extension_kit.ToError("Missing target attribute 'kong.service.id'", nil)
+		return nil, extension_kit.ToError("Missing target attribute \"kong.service.id\"", nil)
 	}
 
 	service, err := instance.FindService(requestedServiceId)
 	if err != nil {
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find service '%s' within Kong", *requestedServiceId), err)
+		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find service \"%s\" within Kong", *requestedServiceId), err)
 	}
 
 	var route *kong.Route
 	if requestedRouteId != nil {
 		route, err = instance.FindRoute(service, requestedRouteId)
 		if err != nil {
-			return nil, extension_kit.ToError(fmt.Sprintf("Failed to find route '%s' within Kong", *requestedRouteId), err)
+			return nil, extension_kit.ToError(fmt.Sprintf("Failed to find route \"%s\" within Kong", *requestedRouteId), err)
 		}
 	}
 
@@ -177,7 +177,7 @@ func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTermi
 		if len(configuredConsumer) > 0 {
 			consumer, err = instance.FindConsumer(&configuredConsumer)
 			if err != nil {
-				return nil, extension_kit.ToError(fmt.Sprintf("Failed to find consumer '%s' within Kong", configuredConsumer), err)
+				return nil, extension_kit.ToError(fmt.Sprintf("Failed to find consumer \"%s\" within Kong", configuredConsumer), err)
 			}
 		}
 	}
@@ -235,7 +235,7 @@ func (f RequestTerminationAction) Prepare(_ context.Context, state *RequestTermi
 func (f RequestTerminationAction) Start(_ context.Context, state *RequestTerminationState) (*action_kit_api.StartResult, error) {
 	instance, err := config.FindInstanceByName(state.InstanceName)
 	if err != nil {
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find a configured instance named '%s'", state.InstanceName), err)
+		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find a configured instance named \"%s\"", state.InstanceName), err)
 	}
 
 	for _, pluginId := range state.PluginIds {
@@ -246,7 +246,7 @@ func (f RequestTerminationAction) Start(_ context.Context, state *RequestTermina
 				Enabled: new(true),
 			})
 			if err != nil {
-				return nil, extension_kit.ToError(fmt.Sprintf("Failed to enable plugin within Kong for plugin ID '%s' at route level", pluginId), err)
+				return nil, extension_kit.ToError(fmt.Sprintf("Failed to enable plugin within Kong for plugin ID \"%s\" at route level", pluginId), err)
 			}
 		} else if state.ServiceId != "" {
 			_, err = instance.UpdatePluginForService(&state.ServiceId, &kong.Plugin{
@@ -254,7 +254,7 @@ func (f RequestTerminationAction) Start(_ context.Context, state *RequestTermina
 				Enabled: new(true),
 			})
 			if err != nil {
-				return nil, extension_kit.ToError(fmt.Sprintf("Failed to enable plugin within Kong for plugin ID '%s' at service level", pluginId), err)
+				return nil, extension_kit.ToError(fmt.Sprintf("Failed to enable plugin within Kong for plugin ID \"%s\" at service level", pluginId), err)
 			}
 		}
 	}
@@ -264,7 +264,7 @@ func (f RequestTerminationAction) Start(_ context.Context, state *RequestTermina
 func (f RequestTerminationAction) Stop(_ context.Context, state *RequestTerminationState) (*action_kit_api.StopResult, error) {
 	instance, err := config.FindInstanceByName(state.InstanceName)
 	if err != nil {
-		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find a configured instance named '%s'", state.InstanceName), err)
+		return nil, extension_kit.ToError(fmt.Sprintf("Failed to find a configured instance named \"%s\"", state.InstanceName), err)
 	}
 
 	for _, pluginId := range state.PluginIds {
@@ -276,7 +276,7 @@ func (f RequestTerminationAction) Stop(_ context.Context, state *RequestTerminat
 			err = instance.DeletePluginForService(&state.ServiceId, &pluginId)
 		}
 		if err != nil {
-			return nil, extension_kit.ToError(fmt.Sprintf("Failed to delete plugin within Kong for plugin ID '%s' at %s level", pluginId, level), err)
+			return nil, extension_kit.ToError(fmt.Sprintf("Failed to delete plugin within Kong for plugin ID \"%s\" at %s level", pluginId, level), err)
 		}
 	}
 
