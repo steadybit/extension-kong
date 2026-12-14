@@ -1,10 +1,44 @@
 # Changelog
 
-## Unreleased
+## v2.0.47
 
 - fix: texts quote values and labels with double quotes instead of single quotes
 - fix: prefill query labels name what the query is filled with (e.g. "Prefill query with: Route ID" instead of "route-id"); the service prefill queries were labelled "route-id" and "route-name" before
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
+
+### Dependency updates
+
+- Go 1.26.0 → 1.27.4
+- github.com/cenkalti/backoff/v7 v7.0.3 (added)
+- github.com/ebitengine/purego v0.10.1 → v0.11.2
+- github.com/elastic/go-sysinfo v1.15.5 → v1.16.0
+- github.com/emicklei/go-restful/v3 v3.13.0 → v3.14.0
+- github.com/fxamacker/cbor/v2 v2.9.1 → v2.10.0
+- github.com/getkin/kin-openapi v0.153.0 → v0.154.0
+- github.com/go-openapi/jsonpointer v1.0.1 → v1.0.3
+- github.com/go-openapi/jsonreference v1.0.1 → v1.0.3
+- github.com/grpc-ecosystem/grpc-gateway/v2 v2.31.0 → v2.34.0
+- github.com/imdario/mergo v0.3.16 (removed)
+- github.com/kong/go-kong v0.80.1 → v0.80.2
+- github.com/spf13/pflag v1.0.10 → v1.1.0
+- github.com/steadybit/action-kit/go/action_kit_sdk v1.4.3 → v1.4.4
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.0 → v1.6.1
+- github.com/steadybit/extension-kit v1.13.2 → v1.13.4
+- github.com/tidwall/gjson v1.19.0 → v1.20.6
+- github.com/tidwall/pretty v1.2.1 → v1.3.1
+- go.opentelemetry.io/auto/sdk v1.2.1 → v1.2.2
+- go.opentelemetry.io/otel/* v1.47.0 → v1.48.0 (7 modules)
+- go.yaml.in/yaml/v2 v2.4.4 → v2.4.5
+- go.yaml.in/yaml/v3 v3.0.5 → v3.0.6
+- golang.org/x/crypto v0.58.0 → v0.59.0
+- golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba → v0.0.0-20261113113407-e3970619a1a4
+- golang.org/x/net v0.62.0 → v0.63.0
+- golang.org/x/term v0.47.0 → v0.48.0
+- google.golang.org/genproto/* v0.0.0-20260928230214-8a89bd6388cc → v0.0.0-20261202194610-22e8acf14972 (2 modules)
+- google.golang.org/grpc v1.84.0 → v1.85.0
+- k8s.io/utils v0.0.0-20260626114624-be93311217bd → v0.0.0-20261023123148-ca04ba58ecab
+- sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 → v0.0.0-20260909141634-11ed52e25bc5
 
 ## v2.0.46
 
