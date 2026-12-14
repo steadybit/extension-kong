@@ -3,7 +3,7 @@
 ## Unreleased
 
 - fix: texts quote values and labels with double quotes instead of single quotes
-- fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Route ID")
+- fix: prefill query labels name what the query is filled with (e.g. "Prefill query with: Route ID" instead of "route-id"); the service prefill queries were labelled "route-id" and "route-name" before
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v2.0.46
@@ -15,7 +15,6 @@
 - chore(deps): update discovery_kit_sdk to v1.6.0
 - chore: expect a discovery error for an untrusted certificate in e2e
 - chore: give the e2e test a reachable Kong instance
-- chore: report a discovery error when every Kong instance fails
 - chore: stop passing the unused token to ghcr-cleanup (#297)
 - fix: discovery reports an error when no Kong instance can be reached
 - fix: targets no longer disappear while the extension runs its first discovery after a restart. Until that discovery has finished, the extension tells the agent that it is not ready yet instead of reporting no targets, and the agent keeps the targets it already had. Needs [agent 2.5.1](https://changelog.steadybit.com/#agent-2.5.1) or later.
