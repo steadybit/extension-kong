@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.0.48
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.17 → v1.4.18
+- golang.org/x/crypto v0.59.0 → v0.60.0
+- golang.org/x/net v0.63.0 → v0.64.0
+- k8s.io/api v0.37.2 → v0.37.3
+- k8s.io/apimachinery v0.37.2 → v0.37.3
+- k8s.io/client-go v0.37.2 → v0.37.3
+- k8s.io/streaming v0.37.2 → v0.37.3
+
 ## v2.0.47
 
 - fix: texts quote values and labels with double quotes instead of single quotes
