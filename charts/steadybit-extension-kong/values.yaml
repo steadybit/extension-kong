@@ -87,6 +87,18 @@ serviceAccount:
   # serviceAccount.name -- The name of the ServiceAccount to use.
   name: steadybit-extension-kong
 
+networkPolicy:
+  # networkPolicy.create -- Create a NetworkPolicy that only admits the Steadybit agent to the extension port.
+  #  Only has an effect if the cluster's network plugin enforces network policies. Defaults to global.networkPolicy.create or false.
+  create: null
+  agent:
+    # networkPolicy.agent.podSelector -- Label selector of the agent pods. Defaults to the label set by the agent Helm chart (`steadybit.com/agent: "true"`).
+    podSelector: null
+    # networkPolicy.agent.namespaceSelector -- Label selector of the namespace the agent runs in. Defaults to the namespace of this release.
+    namespaceSelector: null
+  # networkPolicy.extraIngress -- Additional ingress rules to add to the NetworkPolicy.
+  extraIngress: []
+
 # extra labels to apply to the Kubernetes resources
 extraLabels: {}
 
