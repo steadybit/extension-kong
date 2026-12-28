@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.49
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.18 → v1.4.19
+
 ## v2.0.48
 
 ### Dependency updates
