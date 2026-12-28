@@ -114,6 +114,13 @@ helm upgrade steadybit-extension-kong \
   steadybit-extension-kong/steadybit-extension-kong
 ```
 
+#### Restricting access to the extension
+
+The extension executes every request it receives on its port. To only admit the Steadybit agent, enable the
+NetworkPolicy of the Helm chart with `--set networkPolicy.create=true` (requires a network plugin that enforces
+network policies), or configure mutual TLS. See
+[Extension Network Policy](https://github.com/steadybit/helm-charts/blob/main/docs/extension/network-policy.md).
+
 ### Linux package
 
 Use
