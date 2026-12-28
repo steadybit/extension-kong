@@ -134,8 +134,8 @@ github.com/kelseyhightower/envconfig v1.4.0 h1:Im6hONhd3pLkfDFsbRgu68RDNkGF1r3dv
 github.com/kelseyhightower/envconfig v1.4.0/go.mod h1:cccZRl6mQpaq41TPp5QxidR+Sa3axMbJDNb//FQX6Gg=
 github.com/klauspost/compress v1.21.0 h1:sGk6j2IOVftytfzKQhHFlCqk29knNsn5S4tp4k0vNGw=
 github.com/klauspost/compress v1.21.0/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
-github.com/kong/go-kong v0.80.2 h1:oEijoNvi2/tRZ2Z9mWeaX6dVoXOUO3zc52uyXNHQHH4=
-github.com/kong/go-kong v0.80.2/go.mod h1:7P5yPw17VJN0PzX0PA6R+ed1pH2qAgyARgJb8Er8Ghs=
+github.com/kong/go-kong v0.81.0 h1:Z/Qk+ab9/SKAsOpwXw3FF85+RUnL4U+dN0P5WVhiu40=
+github.com/kong/go-kong v0.81.0/go.mod h1:7P5yPw17VJN0PzX0PA6R+ed1pH2qAgyARgJb8Er8Ghs=
 github.com/kong/semver/v4 v4.0.1 h1:DIcNR8W3gfx0KabFBADPalxxsp+q/5COwIFkkhrFQ2Y=
 github.com/kong/semver/v4 v4.0.1/go.mod h1:LImQ0oT15pJvSns/hs2laLca2zcYoHu5EsSNY0J6/QA=
 github.com/lufia/plan9stats v0.0.0-20260330125221-c963978e514e h1:Q6MvJtQK/iRcRtzAscm/zF23XxJlbECiGPyRicsX+Ak=
